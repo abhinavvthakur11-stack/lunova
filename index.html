@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNOVA | Your Creative Universe</title>
+<style>
+:root {
+  --lav:#b9a3df; --pink:#e9b8c9; --peach:#f3b995;
+  --cream:#fff0d9; --sage:#a8bfa0; --purple:#78618f;
+  --plum:#493752;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f8efff;color:var(--plum);font-family:Arial,sans-serif}
+header{padding:16px;background:var(--cream);border-bottom:4px solid var(--lav);font-size:22px;font-weight:bold;letter-spacing:3px}
+nav{display:flex;gap:7px;padding:12px;overflow:auto;background:#fff8ee;position:sticky;top:0}
+button{border:2px solid var(--purple);border-radius:10px;padding:10px 14px;background:var(--lav);color:var(--plum);font-weight:bold}
+main{max-width:800px;margin:auto;padding:16px}
+.page{display:none}.active{display:block}
+.hero{padding:28px 15px;text-align:center;border:4px solid white;border-radius:18px;background:linear-gradient(140deg,#d9c8f1,#f4c9d8,#ffe2c5);box-shadow:4px 4px var(--lav)}
+.hero .moon{font-size:48px}
+h1{font-size:36px;letter-spacing:5px}
+.tag{font-size:11px;letter-spacing:2px}
+.card{background:var(--cream);padding:16px;margin:14px 0;border:3px solid white;border-radius:15px;box-shadow:3px 3px var(--lav)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.theme{padding:20px 8px;text-align:center;background:#e5d8f5;border:3px solid white;border-radius:12px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:2px solid var(--lav);border-radius:10px;font:inherit}
+img{width:100%;border-radius:12px}
+footer{text-align:center;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>🌙 LUNOVA</header>
+<nav>
+<button onclick="showPage('home')">⌂ Home</button>
+<button onclick="showPage('discover')">✦ Discover</button>
+<button onclick="showPage('create')">＋ Create</button>
+<button onclick="showPage('room')">♡ My Room</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="moon">🌙 ✨ 🪐</div>
+<h1>LUNOVA</h1>
+<p class="tag">YOUR WORLD. YOUR ART. YOUR UNIVERSE.</p>
+<p>A little universe for every creative soul.</p>
+<p>You don't have to impress anyone here. Just be yourself and create.</p>
+<button onclick="showPage('discover')">Explore Art ✦</button>
+<button onclick="showPage('create')">Share Yours ♡</button>
+</div>
+<h2>☁ Your little universe</h2>
+<div class="grid">
+<div class="card">🎨<h3>Discover Art</h3>Find inspiration.</div>
+<div class="card">🖌️<h3>Create</h3>Share your imagination.</div>
+<div class="card">🏡<h3>My Room</h3>Your cozy corner.</div>
+<div class="card">✨<h3>Soul Journey</h3>Grow at your own pace.</div>
+</div>
+</section>
+<section id="discover" class="page">
+<h2>✦ Discover Artwork</h2>
+<div class="card">
+<div style="font-size:70px;text-align:center;background:#d9c8f1;padding:25px">🌅</div>
+<h3>Golden Little Dreams</h3>
+<p>By Moonlit Soul</p>
+<p>A peaceful little world of imagination.</p>
+<button onclick="this.textContent='♡ Appreciated!'">♡ Appreciate</button>
+</div>
+<div class="card">
+<div style="font-size:70px;text-align:center;background:#f4c9d8;padding:25px">🌸</div>
+<h3>Pastel Memories</h3>
+<p>By Cloudy Artist</p>
+<p>Small moments, beautiful memories.</p>
+<button onclick="this.textContent='♡ Appreciated!'">♡ Appreciate</button>
+</div>
+</section>
+<section id="create" class="page">
+<h2>＋ Create Something</h2>
+<div class="card">
+<label>Choose your artwork</label>
+<input type="file" accept="image/*" onchange="preview(event)">
+<img id="preview" hidden alt="Artwork preview">
+<input id="artTitle" placeholder="Give your artwork a title">
+<textarea id="artDesc" placeholder="Tell us about your creation"></textarea>
+<button onclick="shareArt()">Share Artwork ♡</button>
+<p id="message"></p>
+</div>
+</section>
+<section id="room" class="page">
+<h2>🏡 My Cozy Room</h2>
+<p>Choose the atmosphere of your little universe.</p>
+<div class="grid">
+<button class="theme" onclick="setRoom('#e5d8f5','🌙')">🌙 Lavender Dreams</button>
+<button class="theme" onclick="setRoom('#292b55','🌌')">🌌 Midnight Galaxy</button>
+<button class="theme" onclick="setRoom('#ffe0d0','🍑')">🍑 Peachy Paradise</button>
+<button class="theme" onclick="setRoom('#dcebd5','🌿')">🌿 Little Greenhouse</button>
+<button class="theme" onclick="setRoom('#d8e5f0','🌧️')">🌧️ Rainy Day Haven</button>
+<button class="theme" onclick="setRoom('#f3d5e7','🎨')">🎨 Creative Studio</button>
+</div>
+<div id="roomDisplay" class="card" style="text-align:center;font-size:65px">🌙</div>
+<button onclick="setRoom('#fff0d9','☀️')">☀️ Day</button>
+<button onclick="setRoom('#292b55','🌙')">🌙 Night</button>
+</section>
+</main>
+<footer>Made with ♡ in LUNOVA<br>Your World. Your Art. Your Universe.</footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function preview(e){
+ const img=document.getElementById('preview');
+ img.src=URL.createObjectURL(e.target.files[0]);
+ img.hidden=false;
+}
+function shareArt(){
+ const title=document.getElementById('artTitle').value;
+ if(!title){document.getElementById('message').textContent='Please add an artwork title.';return;}
+ document.getElementById('message').textContent='Your artwork is ready to share! ♡';
+}
+function setRoom(color,emoji){
+ document.getElementById('roomDisplay').style.background=color;
+ document.getElementById('roomDisplay').textContent=emoji;
+}
+</script>
+</body>
+</html>
